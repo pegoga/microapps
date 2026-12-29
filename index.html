@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microapps | Liderazgo Tecnológico Aplicado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Barra de navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .marca {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .marca span {
+      color: #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primario {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: 1px solid #2563eb;
+    }
+
+    .btn-primario:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secundario:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-tarjeta {
+      margin-top: 18px;
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      background-color: #ffffff;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #475569;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-imagen {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background-color: #e2e8f0;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-imagen img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    /* Métricas */
+    .metricas {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 40px 0;
+    }
+
+    .metricas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .metrica-valor {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .metrica-texto {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Secciones */
+    .seccion {
+      padding: 80px 0;
+    }
+
+    .seccion-encabezado {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .seccion-encabezado h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .seccion-encabezado p {
+      color: #475569;
+      font-size: 1rem;
+    }
+
+    /* Tarjetas de módulos */
+    .tarjetas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tarjeta {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background-color: #e2e8f0;
+      display: block;
+    }
+
+    .tarjeta-cuerpo {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tarjeta-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tarjeta h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta p {
+      font-size: 0.95rem;
+      color: #475569;
+      flex: 1;
+    }
+
+    /* Ventaja competitiva */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .split-imagen {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background-color: #e2e8f0;
+    }
+
+    .split-imagen img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lista-ventajas {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lista-ventajas li {
+      padding-left: 16px;
+      border-left: 3px solid #2563eb;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .lista-ventajas strong {
+      color: #0f172a;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Bloque CTA */
+    .cta-bloque {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .cta-bloque h2 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .cta-bloque p {
+      color: #475569;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    /* Modal interactivo */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+
+    .btn-cerrar {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .btn-cerrar:hover {
+      background: #e2e8f0;
+    }
+
+    .tabla-modal {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+
+    .tabla-modal th,
+    .tabla-modal td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .tabla-modal th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-nota {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+
+    .campo-form {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .campo-form label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .campo-form input,
+    .campo-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+
+    .mensaje-estado {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #047857;
+    }
+
+    /* Pie de página */
+    footer {
+      border-top: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      padding: 32px 0;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .footer-contenido {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Adaptación móvil */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split,
+      .tarjetas-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metricas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor nav">
+      <a href="#" class="marca">MICRO<span>APPS</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#programa">Programa</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#contacto">Inscripción</a>
+      </nav>
+      <button type="button" class="btn btn-primario" style="padding: 10px 18px; font-size: 0.88rem;" data-abrir-modal="modalInscripcion">
+        Empezar ahora
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div>
+          <span class="etiqueta">Entrenamiento Ejecutivo y Técnico</span>
+          <h1>Construye herramientas digitales propias. Lidera la automatización real.</h1>
+          <p>
+            Domina el desarrollo de microapps web ligeras, scripts de Python, integración de APIs e Inteligencia Artificial aplicada. Transforma problemas operativos en soluciones funcionales en horas, no meses.
+          </p>
+          <div class="hero-acciones">
+            <a href="#programa" class="btn btn-primario">Explorar los 3 módulos</a>
+            <button type="button" class="btn btn-secundario" data-abrir-modal="modalArquitectura">
+              Ver arquitectura
+            </button>
+          </div>
+        </div>
+        <div class="hero-imagen">
+          <img
+            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
+            alt="Código limpio en pantalla representando desarrollo tecnológico"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="metricas" aria-label="Indicadores del programa">
+      <div class="contenedor metricas-grid">
+        <div>
+          <div class="metrica-valor">28 h</div>
+          <div class="metrica-texto">Entrenamiento estructurado</div>
+        </div>
+        <div>
+          <div class="metrica-valor">3</div>
+          <div class="metrica-texto">Módulos independientes</div>
+        </div>
+        <div>
+          <div class="metrica-valor">$0</div>
+          <div class="metrica-texto">Costo de servidores o licencias</div>
+        </div>
+        <div>
+          <div class="metrica-valor">100%</div>
+          <div class="metrica-texto">Enfoque práctico y guiado</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programa" class="seccion">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <span class="etiqueta">Arquitectura Curricular</span>
+          <h2>De la idea al prototipo funcional en tres fases</h2>
+          <p>
+            Cada módulo combina teoría concisa, laboratorios ejecutables y acompañamiento con Inteligencia Artificial para lograr resultados tangibles desde la primera sesión.
+          </p>
+        </div>
+
+        <div class="tarjetas-grid">
+          <article class="tarjeta">
+            <img
+              src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80"
+              alt="Interfaz y código web ligero"
+            >
+            <div class="tarjeta-cuerpo">
+              <span class="tarjeta-meta">Módulo 1 · 9 horas</span>
+              <h3>Fundamentos Web Ligeros</h3>
+              <p>
+                Crea microapps autónomas en un solo archivo HTML con CSS y JavaScript. Validación de datos, cálculos en vivo y persistencia local con localStorage.
+              </p>
+              <button type="button" class="btn btn-secundario btn-tarjeta" data-modulo="m1">
+                Ver temario y cápsulas
+              </button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <img
+              src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+              alt="Flujo de datos y automatización con Python"
+            >
+            <div class="tarjeta-cuerpo">
+              <span class="tarjeta-meta">Módulo 2 · 10 horas</span>
+              <h3>Python y Microservicios</h3>
+              <p>
+                Automatiza la limpieza de archivos CSV, conéctate a APIs públicas en formato JSON y genera tableros web ejecutivos desde Google Colab o tu equipo.
+              </p>
+              <button type="button" class="btn btn-secundario btn-tarjeta" data-modulo="m2">
+                Ver temario y cápsulas
+              </button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <img
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80"
+              alt="Inteligencia Artificial aplicada al desarrollo"
+            >
+            <div class="tarjeta-cuerpo">
+              <span class="tarjeta-meta">Módulo 3 · 9 horas</span>
+              <h3>Aceleración con IA</h3>
+              <p>
+                Formula prompts estructurados para prototipar utilidades móviles ligeras, auditar código con criterios de seguridad y tomar decisiones técnicas acertadas.
+              </p>
+              <button type="button" class="btn btn-secundario btn-tarjeta" data-modulo="m3">
+                Ver temario y cápsulas
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enfoque" class="seccion" style="padding-top: 16px;">
+      <div class="contenedor split">
+        <div class="split-imagen">
+          <img
+            src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1000&q=80"
+            alt="Equipo de trabajo minimalista en ambiente tecnológico moderno"
+          >
+        </div>
+        <div>
+          <span class="etiqueta">Ventaja Competitiva</span>
+          <h2>Tecnología pragmática sin infraestructura pesada</h2>
+          <p style="color: #475569; margin-top: 12px;">
+            Diseñado para equipos modernos que necesitan agilidad operativa, control total de sus herramientas y estándares claros de calidad.
+          </p>
+          <ul class="lista-ventajas">
+            <li>
+              <strong>Ejecución inmediata en cualquier dispositivo</strong>
+              Tus microapps corren directamente en navegadores de escritorio y teléfonos móviles sin instalaciones complejas.
+            </li>
+            <li>
+              <strong>Código limpio, modular y auditable</strong>
+              Estándares de validación defensiva, sanitización de datos y seguridad básica integrados en cada laboratorio.
+            </li>
+            <li>
+              <strong>Acompañamiento autodirigido con IA</strong>
+              Prompts maestros listos para depurar errores, iterar mejoras y acelerar cada entrega.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+      <div class="contenedor">
+        <div class="cta-bloque">
+          <span class="etiqueta">Siguiente Paso</span>
+          <h2>Convierte tus procesos manuales en microapps propias</h2>
+          <p>
+            Inicia hoy tu ruta de capacitación en desarrollo ligero, automatización con Python e Inteligencia Artificial aplicada.
+          </p>
+          <button type="button" class="btn btn-primario" data-abrir-modal="modalInscripcion">
+            Solicitar acceso al programa
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor footer-contenido">
+      <span>© 2026 Programa de Entrenamiento en Microapps.</span>
+      <span>Diseño minimalista · HTML5 + CSS3 + JS nativo · Imágenes royalty-free (Unsplash)</span>
+    </div>
+  </footer>
+
+  <!-- Modal Dinámico para Módulos -->
+  <div id="modalModulo" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalModulo">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <div>
+          <span class="etiqueta" id="metaModalModulo" style="margin-bottom: 4px;"></span>
+          <h3 id="tituloModalModulo"></h3>
+        </div>
+        <button type="button" class="btn-cerrar" data-cerrar-modal aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="objetivoModalModulo" style="color: #475569; font-size: 0.95rem;"></p>
+      <table class="tabla-modal">
+        <thead>
+          <tr>
+            <th>Cápsula</th>
+            <th>Duración</th>
+            <th>Entregable práctico</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTablaModulo"></tbody>
+      </table>
+      <div class="modal-nota" id="pitchModalModulo"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Arquitectura del Ecosistema -->
+  <div id="modalArquitectura" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloArquitectura">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <div>
+          <span class="etiqueta" style="margin-bottom: 4px;">Arquitectura del Ecosistema</span>
+          <h3 id="tituloArquitectura">Cómo se conectan las 4 piezas clave</h3>
+        </div>
+        <button type="button" class="btn-cerrar" data-cerrar-modal aria-label="Cerrar">&times;</button>
+      </div>
+      <table class="tabla-modal">
+        <thead>
+          <tr>
+            <th>Capa</th>
+            <th>Tecnología</th>
+            <th>Función en la microapp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Interfaz</strong></td>
+            <td>HTML + CSS + JS</td>
+            <td>Ventanilla visual interactiva en navegador o celular.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Lógica ligera</strong></td>
+            <td>Python (local o Colab)</td>
+            <td>Limpieza y resumen de archivos CSV y automatización.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Microservicio</strong></td>
+            <td>API REST / JSON</td>
+            <td>Consulta datos en tiempo real (clima, divisas, etc.).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Copiloto</strong></td>
+            <td>Inteligencia Artificial</td>
+            <td>Acelera prototipos, explica errores y apoya la auditoría.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="modal-nota">
+        <strong>Criterio de uso:</strong> Ideal para herramientas rápidas de 1 a 5 usuarios sin contraseñas ni pagos bancarios. Para sistemas multiusuario masivos o datos sensibles se recomienda software tradicional con backend seguro.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Inscripción / Solicitud de Acceso -->
+  <div id="modalInscripcion" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloInscripcion">
+    <div class="modal-caja" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <span class="etiqueta" style="margin-bottom: 4px;">Registro Rápido</span>
+          <h3 id="tituloInscripcion">Solicitar acceso al programa</h3>
+        </div>
+        <button type="button" class="btn-cerrar" data-cerrar-modal aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="formInscripcion">
+        <div class="campo-form">
+          <label for="nombreAlumno">Nombre completo</label>
+          <input type="text" id="nombreAlumno" placeholder="Ej. Ana López" required>
+        </div>
+        <div class="campo-form">
+          <label for="correoAlumno">Correo electrónico</label>
+          <input type="email" id="correoAlumno" placeholder="ana@correo.com" required>
+        </div>
+        <div class="campo-form">
+          <label for="moduloInteres">Módulo de interés inicial</label>
+          <select id="moduloInteres">
+            <option value="Programa completo (28 h)">Programa completo (28 h)</option>
+            <option value="Módulo 1: Fundamentos Web Ligeros (9 h)">Módulo 1: Fundamentos Web Ligeros (9 h)</option>
+            <option value="Módulo 2: Python y Microservicios (10 h)">Módulo 2: Python y Microservicios (10 h)</option>
+            <option value="Módulo 3: Aceleración con IA (9 h)">Módulo 3: Aceleración con IA (9 h)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primario" style="width: 100%;">Enviar solicitud</button>
+      </form>
+      <p id="estadoInscripcion" class="mensaje-estado" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    // Datos reales extraídos del Programa de Entrenamiento en Microapps
+    const MODULOS_DATA = {
+      m1: {
+        meta: 'Módulo 1 · 9 horas · Sin prerequisitos',
+        titulo: 'Fundamentos Web Ligeros',
+        objetivo: 'Construir y ejecutar microapps web autónomas en un solo archivo .html que capturen datos, realicen cálculos automáticos y guarden información en localStorage.',
+        capsulas: [
+          ['C-1.1 Anatomía de una Microapp Web', '2 h', 'Formulario accesible microapp_1_1.html con confirmación visual.'],
+          ['C-1.2 Dándole Vida con JavaScript', '3 h', 'Calculadora defensiva de presupuesto y propina (microapp_1_2.html).'],
+          ['C-1.3 Laboratorio Integrador', '4 h', 'Gestor de tareas con localStorage y replaceChildren() (microapp_1_3_tareas.html).']
+        ],
+        pitch: 'Convierte tus hojas de cálculo frágiles y procesos manuales en herramientas digitales propias, listas para usarse en cualquier navegador sin pagar suscripciones.'
+      },
+      m2: {
+        meta: 'Módulo 2 · 10 horas · Python local o Google Colab',
+        titulo: 'Automatización y Microservicios con Python',
+        objetivo: 'Desarrollar scripts ligeros en Python para limpiar datos cotidianos (CSV) y conectar una microapp a APIs públicas mediante peticiones HTTP y JSON.',
+        capsulas: [
+          ['C-2.1 Python para No Programadores', '3 h', 'Resumidor automático de gastos CSV con sanitización de $ y comas.'],
+          ['C-2.2 ¿Qué es un Microservicio y una API?', '3 h', 'Conector en vivo a la API pública Open-Meteo (consultar_clima.py).'],
+          ['C-2.3 Laboratorio Integrador', '4 h', 'Tablero de divisas HTML con conversor interactivo USD a MXN en Colab.']
+        ],
+        pitch: 'Automatiza la limpieza de tus archivos y conecta tus reportes a datos en vivo en cuestión de segundos, sin instalar servidores ni pagar plataformas costosas.'
+      },
+      m3: {
+        meta: 'Módulo 3 · 9 horas · Prototipado asistido',
+        titulo: 'Creación Acelerada de Microapps con IA',
+        objetivo: 'Formular prompts estructurados para diseñar, probar, depurar y proteger prototipos de microapps o utilidades móviles ligeras.',
+        capsulas: [
+          ['C-3.1 Ingeniería de Prompts para Microapps', '2 h', 'Ficha de diseño y plantilla de Prompt Maestro reutilizable.'],
+          ['C-3.2 Prototipado Rápido (Móvil)', '3 h', 'Temporizador Pomodoro táctil con Reiniciar y título dinámico.'],
+          ['C-3.3 Depuración, Seguridad y Cierre', '4 h', 'Checklist de auditoría, matriz de decisión y rúbrica final.']
+        ],
+        pitch: 'Convierte la Inteligencia Artificial en tu equipo de desarrollo personal para diseñar, probar y lanzar microapps propias de forma rápida y segura.'
+      }
+    };
+
+    // Referencias a modales
+    const modalModulo = document.getElementById('modalModulo');
+    const metaModalModulo = document.getElementById('metaModalModulo');
+    const tituloModalModulo = document.getElementById('tituloModalModulo');
+    const objetivoModalModulo = document.getElementById('objetivoModalModulo');
+    const cuerpoTablaModulo = document.getElementById('cuerpoTablaModulo');
+    const pitchModalModulo = document.getElementById('pitchModalModulo');
+
+    function abrirModal(modal) {
+      modal.classList.add('abierto');
+    }
+
+    function cerrarTodosLosModales() {
+      document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('abierto'));
+    }
+
+    // Botones de tarjetas para abrir el detalle de cada módulo
+    document.querySelectorAll('[data-modulo]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const info = MODULOS_DATA[boton.dataset.modulo];
+        if (!info) return;
+
+        metaModalModulo.textContent = info.meta;
+        tituloModalModulo.textContent = info.titulo;
+        objetivoModalModulo.textContent = info.objetivo;
+        pitchModalModulo.textContent = info.pitch;
+
+        // Renderizado seguro usando createElement y replaceChildren
+        const filas = info.capsulas.map(([nombre, duracion, entregable]) => {
+          const tr = document.createElement('tr');
+          [nombre, duracion, entregable].forEach((texto) => {
+            const td = document.createElement('td');
+            td.textContent = texto;
+            tr.appendChild(td);
+          });
+          return tr;
+        });
+        cuerpoTablaModulo.replaceChildren(...filas);
+
+        abrirModal(modalModulo);
+      });
+    });
+
+    // Botones que abren modales fijos (Arquitectura / Inscripción)
+    document.querySelectorAll('[data-abrir-modal]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const destino = document.getElementById(boton.dataset.abrirModal);
+        if (destino) abrirModal(destino);
+      });
+    });
+
+    // Cerrar modales con botón X, clic fuera o tecla Escape
+    document.querySelectorAll('[data-cerrar-modal]').forEach((btn) => {
+      btn.addEventListener('click', cerrarTodosLosModales);
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+      overlay.addEventListener('click', (evento) => {
+        if (evento.target === overlay) cerrarTodosLosModales();
+      });
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') cerrarTodosLosModales();
+    });
+
+    // Manejo defensivo del formulario de inscripción
+    const formInscripcion = document.getElementById('formInscripcion');
+    const estadoInscripcion = document.getElementById('estadoInscripcion');
+
+    formInscripcion.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const nombre = document.getElementById('nombreAlumno').value.trim();
+      const correo = document.getElementById('correoAlumno').value.trim();
+      const modulo = document.getElementById('moduloInteres').value;
+
+      if (!nombre || !correo) {
+        estadoInscripcion.textContent = 'Por favor completa tu nombre y correo.';
+        return;
+      }
+
+      estadoInscripcion.textContent = `¡Solicitud registrada, ${nombre}! Te enviaremos información de "${modulo}" a ${correo}.`;
+      formInscripcion.reset();
+    });
+  </script>
+</body>
+</html>
