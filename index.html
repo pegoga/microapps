@@ -893,22 +893,56 @@
     });
 
     // Manejo defensivo del formulario de inscripción
+    // Endpoint público de Google Apps Script (NO contiene claves ni contraseñas)
+    const URL_APPS_SCRIPT = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_QUE_TERMINA_EN_EXEC";
+    
     const formInscripcion = document.getElementById('formInscripcion');
     const estadoInscripcion = document.getElementById('estadoInscripcion');
-
-    formInscripcion.addEventListener('submit', (evento) => {
+    
+    formInscripcion.addEventListener('submit', async (evento) => {
       evento.preventDefault();
+    
       const nombre = document.getElementById('nombreAlumno').value.trim();
       const correo = document.getElementById('correoAlumno').value.trim();
       const modulo = document.getElementById('moduloInteres').value;
-
+      const botonEnviar = formInscripcion.querySelector('button[type="submit"]');
+    
       if (!nombre || !correo) {
+        estadoInscripcion.style.color = '#b91c1c';
         estadoInscripcion.textContent = 'Por favor completa tu nombre y correo.';
         return;
       }
-
-      estadoInscripcion.textContent = `¡Solicitud registrada, ${nombre}! Te enviaremos información de "${modulo}" a ${correo}.`;
-      formInscripcion.reset();
+    
+      // Bloqueo temporal para evitar envíos duplicados
+      botonEnviar.disabled = true;
+      botonEnviar.textContent = 'Enviando...';
+      estadoInscripcion.style.color = '#475569';
+      estadoInscripcion.textContent = 'Registrando tu solicitud...';
+    
+      try {
+        // Se usa text/plain para evitar problemas de CORS preflight con Apps Script
+        const respuesta = await fetch(URL_APPS_SCRIPT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ nombre, correo, modulo })
+        });
+    
+        const resultado = await respuesta.json();
+    
+        if (resultado.ok) {
+          estadoInscripcion.style.color = '#047857';
+          estadoInscripcion.textContent = `¡Solicitud registrada, ${nombre}! Te contactaremos en ${correo}.`;
+          formInscripcion.reset();
+        } else {
+          throw new Error(resultado.error || 'Error al registrar.');
+        }
+      } catch (error) {
+        estadoInscripcion.style.color = '#b91c1c';
+        estadoInscripcion.textContent = 'No se pudo conectar con el registro. Intenta de nuevo en unos momentos.';
+      } finally {
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = 'Enviar solicitud';
+      }
     });
   </script>
 </body>
